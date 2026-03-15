@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高二数列精选习题（分步解析版）</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f6f9;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #dce2e8;
+            padding-bottom: 10px;
+        }
+        
+        /* 菜单视图样式 */
+        #menu-view {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .menu-item {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-left: 6px solid transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .menu-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        .menu-item.hard { border-left-color: #e74c3c; }
+        .menu-item.medium { border-left-color: #f39c12; }
+        .menu-item.easy { border-left-color: #2ecc71; }
+        .menu-title { font-size: 1.2em; font-weight: bold; }
+
+        /* 答题视图样式 */
+        .question-view {
+            display: none; /* 默认隐藏所有题目视图 */
+            background: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .q-hard { border-top: 6px solid #e74c3c; }
+        .q-medium { border-top: 6px solid #f39c12; }
+        .q-easy { border-top: 6px solid #2ecc71; }
+
+        .difficulty {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+        .diff-hard { background-color: #e74c3c; }
+        .diff-medium { background-color: #f39c12; }
+        .diff-easy { background-color: #2ecc71; }
+
+        .question-text {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        /* 按钮组 */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        button {
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            outline: none;
+            font-weight: bold;
+        }
+        .btn-back {
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+        }
+        .btn-back:hover { background-color: #bdc3c7; }
+        
+        .btn-next-step {
+            background-color: #3498db;
+            color: white;
+        }
+        .btn-next-step:hover { background-color: #2980b9; }
+        .btn-next-step:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        /* 步骤解析区域 */
+        .solution-area {
+            margin-top: 20px;
+        }
+        .step {
+            display: none; /* 默认隐藏步骤 */
+            background-color: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .math {
+            font-family: "Cambria Math", "Times New Roman", serif;
+            font-style: italic;
+            font-size: 1.05em;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>高二数列互动刷题本</h1>
+
+    <div id="menu-view">
+        <p style="text-align: center; color: #7f8c8d; margin-top: -20px;">请选择你要挑战的题目（点击进入）：</p>
+        
+        <div class="menu-item hard" onclick="showQuestion('q1')">
+            <span class="menu-title">题目一：综合递推与错位相减</span>
+            <span class="difficulty diff-hard">困难</span>
+        </div>
+        
+        <div class="menu-item medium" onclick="showQuestion('q2')">
+            <span class="menu-title">题目二：裂项相消法求和</span>
+            <span class="difficulty diff-medium">中等</span>
+        </div>
+
+        <div class="menu-item easy" onclick="showQuestion('q3')">
+            <span class="menu-title">题目三：等差数列基本性质</span>
+            <span class="difficulty diff-easy">简单</span>
+        </div>
+    </div>
+
+
+    <div id="q1" class="question-view q-hard">
+        <span class="difficulty diff-hard">难度：困难</span>
+        <div class="question-text">
+            已知数列 {a<sub>n</sub>} 满足 a<sub>1</sub> = 1，且对于任意正整数 n 都有 a<sub>n+1</sub> = 2a<sub>n</sub> + 2。<br><br>
+            (1) 求数列 {a<sub>n</sub>} 的通项公式；<br>
+            (2) 设 b<sub>n</sub> = n &middot; a<sub>n</sub>，求数列 {b<sub>n</sub>} 的前 n 项和 T<sub>n</sub>。
+        </div>
+        
+        <div class="solution-area">
+            <div class="step">
+                <strong>第一步：利用待定系数法（构造等比数列）求通项</strong><br>
+                在递推公式两边同时加上 2，得到：<br>
+                <span class="math">a<sub>n+1</sub> + 2 = 2a<sub>n</sub> + 4 = 2(a<sub>n</sub> + 2)</span><br>
+                因为 a<sub>1</sub> + 2 = 3，所以数列 {a<sub>n</sub> + 2} 是以 3 为首项，2 为公比的等比数列。
+            </div>
+            <div class="step">
+                <strong>第二步：得出通项公式</strong><br>
+                由上一步得：<span class="math">a<sub>n</sub> + 2 = 3 &middot; 2<sup>n-1</sup></span><br>
+                移项得出通项公式：<strong><span class="math">a<sub>n</sub> = 3 &middot; 2<sup>n-1</sup> - 2</span></strong>
+            </div>
+            <div class="step">
+                <strong>第三步：准备错位相减</strong><br>
+                由通项可知，<span class="math">b<sub>n</sub> = 3n &middot; 2<sup>n-1</sup> - 2n</span><br>
+                将和 T<sub>n</sub> 拆分为两部分：设 T<sub>n</sub> = P<sub>n</sub> - Q<sub>n</sub>。<br>
+                后面简单的等差部分：Q<sub>n</sub> = 2 &middot; (1 + 2 + ... + n) = n(n + 1)。<br>
+                前面复杂的“差乘比”部分：P<sub>n</sub> = 3 &middot; (1&middot;2<sup>0</sup> + 2&middot;2<sup>1</sup> + ... + n&middot;2<sup>n-1</sup>)。
+            </div>
+            <div class="step">
+                <strong>第四步：执行错位相减并得出最终结果</strong><br>
+                将 P<sub>n</sub> 两边同乘公比 2，得到 2P<sub>n</sub>，然后用 P<sub>n</sub> 减去 2P<sub>n</sub>：<br>
+                -P<sub>n</sub> = 3 &middot; [ (2<sup>0</sup> + 2<sup>1</sup> + ... + 2<sup>n-1</sup>) - n&middot;2<sup>n</sup> ]<br>
+                利用等比数列求和公式化简方括号内部分，解得：P<sub>n</sub> = 3(n - 1)2<sup>n</sup> + 3。<br><br>
+                最终组合：<strong><span class="math">T<sub>n</sub> = 3(n - 1)2<sup>n</sup> - n<sup>2</sup> - n + 3</span></strong>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-back" onclick="showMenu()">← 返回菜单</button>
+            <button class="btn-next-step" onclick="showNextStep('q1')">显示第一步提示</button>
+        </div>
+    </div>
+
+
+    <div id="q2" class="question-view q-medium">
+        <span class="difficulty diff-medium">难度：中等</span>
+        <div class="question-text">
+            已知等差数列 {a<sub>n</sub>} 中，a<sub>1</sub> = 1，公差 d = 2。设 b<sub>n</sub> = 1 / (a<sub>n</sub> &middot; a<sub>n+1</sub>)，求数列 {b<sub>n</sub>} 的前 n 项和 S<sub>n</sub>。
+        </div>
+        
+        <div class="solution-area">
+            <div class="step">
+                <strong>第一步：求出底层数列的通项</strong><br>
+                由题意知等差数列的通项：<span class="math">a<sub>n</sub> = 1 + (n - 1) &middot; 2 = 2n - 1</span>。<br>
+                那么下一项自然是：<span class="math">a<sub>n+1</sub> = 2n + 1</span>。
+            </div>
+            <div class="step">
+                <strong>第二步：构造分式并进行“裂项”变形</strong><br>
+                代入 b<sub>n</sub> 得到：<span class="math">b<sub>n</sub> = 1 / [(2n - 1)(2n + 1)]</span>。<br>
+                观察分母两个因式的差值为 2，我们将其拆分为两项之差，前面必须补上 1/2：<br>
+                <span class="math">b<sub>n</sub> = (1/2) &middot; [ 1/(2n - 1) - 1/(2n + 1) ]</span>
+            </div>
+            <div class="step">
+                <strong>第三步：展开求和并相消</strong><br>
+                <span class="math">S<sub>n</sub> = (1/2) &middot; [ (1/1 - 1/3) + (1/3 - 1/5) + ... + (1/(2n-1) - 1/(2n+1)) ]</span><br>
+                可以看到，中间的 -1/3 和 +1/3 等相邻项全部抵消，最后只剩下首项和末项。<br>
+                <span class="math">S<sub>n</sub> = (1/2) &middot; [ 1 - 1/(2n + 1) ]</span>
+            </div>
+            <div class="step">
+                <strong>第四步：通分化简</strong><br>
+                将括号内通分：[ (2n + 1 - 1) / (2n + 1) ] = 2n / (2n + 1)。<br>
+                再乘以最前面的 1/2，得出最终答案：<strong><span class="math">S<sub>n</sub> = n / (2n + 1)</span></strong>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-back" onclick="showMenu()">← 返回菜单</button>
+            <button class="btn-next-step" onclick="showNextStep('q2')">显示第一步提示</button>
+        </div>
+    </div>
+
+
+    <div id="q3" class="question-view q-easy">
+        <span class="difficulty diff-easy">难度：简单</span>
+        <div class="question-text">
+            在等差数列 {a<sub>n</sub>} 中，已知 a<sub>2</sub> = 4，a<sub>5</sub> = 13。求该数列的通项公式 a<sub>n</sub> 及其前 n 项和 S<sub>n</sub>。
+        </div>
+        
+        <div class="solution-area">
+            <div class="step">
+                <strong>第一步：列方程组求基本量（首项和公差）</strong><br>
+                设首项为 a<sub>1</sub>，公差为 d。根据题意列出：<br>
+                a<sub>1</sub> + d = 4<br>
+                a<sub>1</sub> + 4d = 13
+            </div>
+            <div class="step">
+                <strong>第二步：解方程组</strong><br>
+                下式减去上式，得到 3d = 9，解得公差 <strong>d = 3</strong>。<br>
+                代入上式，得到首项 <strong>a<sub>1</sub> = 1</strong>。
+            </div>
+            <div class="step">
+                <strong>第三步：代入通项公式</strong><br>
+                <span class="math">a<sub>n</sub> = a<sub>1</sub> + (n - 1)d = 1 + 3(n - 1)</span><br>
+                化简得通项公式：<strong><span class="math">a<sub>n</sub> = 3n - 2</span></strong>
+            </div>
+            <div class="step">
+                <strong>第四步：代入求和公式</strong><br>
+                前 n 项和：<span class="math">S<sub>n</sub> = n &middot; a<sub>1</sub> + n(n - 1)d / 2</span><br>
+                <span class="math">S<sub>n</sub> = n + 3n(n - 1) / 2</span><br>
+                通分化简得：<strong><span class="math">S<sub>n</sub> = (3n<sup>2</sup> - n) / 2</span></strong>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-back" onclick="showMenu()">← 返回菜单</button>
+            <button class="btn-next-step" onclick="showNextStep('q3')">显示第一步提示</button>
+        </div>
+    </div>
+
+    <script>
+        // 显示指定的题目视图，隐藏菜单
+        function showQuestion(qId) {
+            document.getElementById('menu-view').style.display = 'none';
+            
+            // 隐藏所有题目视图
+            let allQuestions = document.querySelectorAll('.question-view');
+            allQuestions.forEach(q => q.style.display = 'none');
+            
+            // 重置该题目的所有步骤和按钮状态
+            resetQuestionState(qId);
+            
+            // 显示目标题目
+            document.getElementById(qId).style.display = 'block';
+        }
+
+        // 返回菜单视图
+        function showMenu() {
+            let allQuestions = document.querySelectorAll('.question-view');
+            allQuestions.forEach(q => q.style.display = 'none');
+            document.getElementById('menu-view').style.display = 'flex';
+        }
+
+        // 重置某道题的解析状态（全部隐藏）
+        function resetQuestionState(qId) {
+            let questionDiv = document.getElementById(qId);
+            let steps = questionDiv.querySelectorAll('.step');
+            steps.forEach(step => step.style.display = 'none');
+            
+            let nextBtn = questionDiv.querySelector('.btn-next-step');
+            nextBtn.textContent = '显示第一步提示';
+            nextBtn.disabled = false;
+        }
+
+        // 一步一步显示解析
+        function showNextStep(qId) {
+            let questionDiv = document.getElementById(qId);
+            let steps = questionDiv.querySelectorAll('.step');
+            let nextBtn = questionDiv.querySelector('.btn-next-step');
+            
+            // 寻找第一个处于隐藏状态的步骤
+            for (let i = 0; i < steps.length; i++) {
+                if (steps[i].style.display === 'none' || steps[i].style.display === '') {
+                    steps[i].style.display = 'block'; // 显示该步骤
+                    
+                    // 判断是不是最后一步了，修改按钮状态
+                    if (i === steps.length - 1) {
+                        nextBtn.textContent = '解析已全部显示';
+                        nextBtn.disabled = true;
+                    } else {
+                        nextBtn.textContent = '显示下一步提示';
+                    }
+                    break; // 找到一个隐藏的显示出来后，就立刻跳出循环
+                }
+            }
+        }
+    </script>
+</body>
+</html>
